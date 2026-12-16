@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Кастомы в Шарараме — CustomsList</title>
+    <meta name="description" content="Кастомы, опубликованные в Шарараме после 06.06.2022.">
+    <script src="./common.js"></script>
+    <link href="./static/sashimi.css" rel="stylesheet">
+    <link href="./static/style.css" rel="stylesheet">
+    <link href="./static/customs.css" rel="stylesheet">
+    <script src="./items.js"></script>
+    <style>
+        .matches { width: 100%; table-layout: fixed; }
+        .matches th { white-space: normal; overflow-wrap: anywhere; }
+        .matches th:first-child { width: 44%; }
+        .match-item + .match-item { margin-top: 10px; }
+        .matches td { white-space: normal; overflow-wrap: anywhere; }
+        .match-item { display: grid; grid-template-columns: 56px 1fr; gap: 12px; align-items: center; }
+        .match-item img { width: 56px; height: 56px; object-fit: contain; }
+        .matches small { display: block; margin-top: 4px; }
+        @media(max-width: 550px) {
+            .matches th, .matches td { padding: 8px; }
+            .matches { min-width: 360px; }
+            .matches th:first-child { width: 36%; }
+            .match-item { grid-template-columns: 1fr; gap: 4px; }
+        }
+    </style>
+</head>
+<body>
+    <header class="topbar"><div class="topbar-inner">
+        <a class="brand" href="./index.html">CustomsList</a>
+        <nav class="topbar-nav"><a class="icon-button" href="./index.html">Вещи</a><a class="icon-button" href="./stats.html">Статистика</a></nav>
+    </div></header>
+    <main class="page page-narrow">
+        <h1 class="page-title">Кастомы в Шарараме</h1>
+        <div class="table-wrap">
+            <table class="table matches">
+                <thead><tr><th scope="col">Вещь</th><th scope="col">Приватки</th><th scope="col">Метод определения</th></tr></thead>
+                <tbody></tbody>
+            </table>
+        </div>
+    </main>
+    <script>
+        const matches = new Map();
+        for (const item of Object.values(g)) {
+            if (!item.ShararamId) continue;
+            if (!matches.has(item.ShararamId)) matches.set(item.ShararamId, []);
+            matches.get(item.ShararamId).push(item);
+        }
+        function itemLink(item) {
+            const name = primaryName(item);
+            return `<a class="match-item link" href="./item.html?id=${item.Id}">
+                ${previewHtml(item.Id,name)}<span>${escapeHtml(name)}<small class="muted">#${item.Id}</small></span></a>`;
+        }
+        function renderGroup(group) {
+            const {ShararamId, ShararamDate} = group[0];
+            // Keep each method aligned with its own variants, even for the same Shararam ID.
+            const methods = [...new Set(group.map(item => item.ShararamMethod))];
+            const rows = methods.map(method => {
+                const items = group.filter(item => item.ShararamMethod === method);
+                const privateServers = new Set(items.flatMap(item => item.Servers));
+                const tags = [...privateServers].map(server => {
+                    const byPreview = !items.some(item => item.Servers.includes(server) && !item.PreviewServers?.includes(server));
+                    return `<span class="tag">${escapeHtml(serverLabel(server))}${byPreview ? ' · по превью' : ''}</span>`;
+                }).join(' ');
+                return `<tr><td>${items.map(itemLink).join('')}</td>
+                    <td>${tags}<small class="muted"><a class="link" href="https://instant.jjck.ru/item.html?id=${ShararamId}" target="_blank" rel="noopener">Шарарам #${ShararamId}</a> · ${displayDate(ShararamDate)}</small></td>
+                    <td>${escapeHtml(method)}</td></tr>`;
+            });
+            return rows.join('');
+        }
+        document.querySelector('tbody').innerHTML = [...matches.values()]
+            .sort(([a],[b]) => a.ShararamDate.localeCompare(b.ShararamDate) || a.ShararamId - b.ShararamId)
+            .map(renderGroup).join('');
+    </script>
+</body>
+</html>

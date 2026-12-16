@@ -1,0 +1,23 @@
+/* CustomsList additions to the original InstantList styles. */
+.col-preview img { width: 150px; max-height: 150px; }
+.col-name { min-width: 170px; overflow-wrap: anywhere; }
+.col-names { min-width: 200px; overflow-wrap: anywhere; }
+.col-servers { min-width: 130px; }
+.server-name + .server-name { margin-top: 10px; }
+.no-preview { display: inline-block; padding: 12px; text-align: center; }
+.item-figure { flex-basis: 332px; }
+.item-facts td { overflow-wrap: anywhere; }
+.tag { display: inline-block; margin: 2px; }
+.tag, .tag:hover { text-decoration: none; }
+#pages-holder { margin-top: 20px; }
+
+#advancedSearchModal .dialog-body { display: grid; gap: 24px; padding: 20px; }
+#advancedSearchModal .field-group { margin: 0; }
+#advancedSearchModal .field-group > h3 { margin: 0 0 12px; }
+#advancedSearchModal .field { margin: 0; display: grid; gap: 8px; }
+#advancedSearchModal .field > .label { margin: 0; }
+#advancedSearchModal .field + .label { margin-top: 12px; }
+#advancedSearchModal .check-grid { gap: 12px 20px; }
+#advancedSearchModal .check-grid .label { align-items: center; }
+#advancedSearchModal .server-match-option { margin-top: 16px; }
+#advancedSearchModal .helper-text { margin: 6px 0 0; line-height: 1.5; }

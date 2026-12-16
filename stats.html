@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Статистика — CustomsList</title>
+    <meta name="description" content="Количество вещей по приваткам и типам в CustomsList.">
+    <script src="./common.js"></script>
+    <link href="./static/sashimi.css" rel="stylesheet">
+    <link href="./static/style.css" rel="stylesheet">
+    <link href="./static/customs.css" rel="stylesheet">
+    <link href="./static/stats.css" rel="stylesheet">
+    <script src="./items.js" defer></script>
+    <script src="./stats.js" defer></script>
+</head>
+<body>
+    <header class="topbar"><div class="topbar-inner">
+        <a class="brand" href="./index.html">CustomsList</a>
+        <nav class="topbar-nav"><a class="icon-button" href="./index.html">Вещи</a><a class="icon-button" href="./stats.html" aria-current="page">Статистика</a></nav>
+    </div></header>
+    <main class="page stats-page">
+        <h1 class="page-title">Статистика</h1>
+        <noscript><p>Для расчёта статистики включите JavaScript.</p></noscript>
+        <div id="statsContent"></div>
+    </main>
+</body>
+</html>

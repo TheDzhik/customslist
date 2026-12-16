@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>CustomsList</title>
+    <meta name="description" content="Архив кастомных вещей приватных серверов Шарарама.">
+    <script src="./common.js"></script>
+    <link href="./static/sashimi.css" rel="stylesheet" type="text/css" />
+    <link href="./static/style.css" rel="stylesheet" type="text/css" />
+    <link href="./static/customs.css" rel="stylesheet">
+    <script src="./items.js" defer></script>
+    <script src="./list.js" defer></script>
+</head>
+
+<body>
+    <header class="topbar">
+        <div class="topbar-inner">
+            <a class="brand" href="./">CustomsList</a>
+
+            <div class="topbar-search">
+                <div class="search-field">
+                    <svg class="icon" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+                        <path
+                            d="M11.742 10.344a6.5 6.5 0 1 0-1.397 1.398h-.001c.03.04.062.078.098.115l3.85 3.85a1 1 0 0 0 1.415-1.414l-3.85-3.85a1.007 1.007 0 0 0-.115-.1zM12 6.5a5.5 5.5 0 1 1-11 0 5.5 5.5 0 0 1 11 0z" />
+                    </svg>
+                    <input id="instantlist_search" class="input" type="search" placeholder="Название или ID…"
+                        aria-label="Поиск">
+                </div>
+                <button class="icon-button" type="button" onclick="openAdvancedSearchModal()"
+                    title="Расширенный поиск" aria-label="Расширенный поиск">
+                    <svg class="icon" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+                        <path
+                            d="M1.5 1.5A.5.5 0 0 1 2 1h12a.5.5 0 0 1 .5.5v2a.5.5 0 0 1-.128.334L10 8.692V13.5a.5.5 0 0 1-.342.474l-3 1A.5.5 0 0 1 6 14.5V8.692L1.628 3.834A.5.5 0 0 1 1.5 3.5v-2zm1 .5v1.308l4.372 4.858A.5.5 0 0 1 7 8.5v5.306l2-.666V8.5a.5.5 0 0 1 .128-.334L13.5 3.308V2h-11z" />
+                    </svg>
+                </button>
+            </div>
+
+            <nav class="topbar-nav">
+                <a class="icon-button" href="./stats.html">Статистика</a>
+                <button class="icon-button" type="button" onclick="openSettingsModal()" title="Настройки">
+                    <svg class="icon" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+                        <path
+                            d="M8 4.754a3.246 3.246 0 1 0 0 6.492 3.246 3.246 0 0 0 0-6.492M5.754 8a2.246 2.246 0 1 1 4.492 0 2.246 2.246 0 0 1-4.492 0" />
+                        <path
+                            d="M9.796 1.343c-.527-1.79-3.065-1.79-3.592 0l-.094.319a.873.873 0 0 1-1.255.52l-.292-.16c-1.64-.892-3.433.902-2.54 2.541l.159.292a.873.873 0 0 1-.52 1.255l-.319.094c-1.79.527-1.79 3.065 0 3.592l.319.094a.873.873 0 0 1 .52 1.255l-.16.292c-.892 1.64.901 3.434 2.541 2.54l.292-.159a.873.873 0 0 1 1.255.52l.094.319c.527 1.79 3.065 1.79 3.592 0l.094-.319a.873.873 0 0 1 1.255-.52l.292.16c1.64.893 3.434-.902 2.54-2.541l-.159-.292a.873.873 0 0 1 .52-1.255l.319-.094c1.79-.527 1.79-3.065 0-3.592l-.319-.094a.873.873 0 0 1-.52-1.255l.16-.292c.893-1.64-.902-3.433-2.541-2.54l-.292.159a.873.873 0 0 1-1.255-.52zm-2.633.283c.246-.835 1.428-.835 1.674 0l.094.319a1.873 1.873 0 0 0 2.693 1.115l.291-.16c.764-.415 1.6.42 1.184 1.185l-.159.292a1.873 1.873 0 0 0 1.116 2.692l.318.094c.835.246.835 1.428 0 1.674l-.319.094a1.873 1.873 0 0 0-1.115 2.693l.16.291c.415.764-.42 1.6-1.185 1.184l-.291-.159a1.873 1.873 0 0 0-2.693 1.116l-.094.318c-.246.835-1.428.835-1.674 0l-.094-.319a1.873 1.873 0 0 0-2.692-1.115l-.292.16c-.764.415-1.6-.42-1.184-1.185l.159-.291A1.873 1.873 0 0 0 1.945 8.93l-.319-.094c-.835-.246-.835-1.428 0-1.674l.319-.094A1.873 1.873 0 0 0 3.06 4.377l-.16-.292c-.415-.764.42-1.6 1.185-1.184l.292.159a1.873 1.873 0 0 0 2.692-1.115z" />
+                    </svg>
+                    Настройки
+                </button>
+            </nav>
+        </div>
+    </header>
+
+    <main class="page">
+        <h1 id="title" class="page-title">Вещи</h1>
+        <noscript>
+            <div class="callout warning">
+                <p>Для работы списка включите JavaScript.</p>
+            </div>
+        </noscript>
+        <div id="table-holder"></div>
+        <div id="pages-holder"></div>
+    </main>
+
+    <div class="toast-holder" id="toast-holder" aria-live="polite"></div>
+
+<dialog class="dialog modal" id="settingsModal" aria-labelledby="settingsModalLabel">
+        <div class="dialog-head">
+            <h2 id="settingsModalLabel">Настройки</h2>
+            <button class="icon-button" type="button" data-close-dialog aria-label="Закрыть">
+                <svg class="icon" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+                    <path
+                        d="M4.646 4.646a.5.5 0 0 1 .708 0L8 7.293l2.646-2.647a.5.5 0 0 1 .708.708L8.707 8l2.647 2.646a.5.5 0 0 1-.708.708L8 8.707l-2.646 2.647a.5.5 0 0 1-.708-.708L7.293 8 4.646 5.354a.5.5 0 0 1 0-.708z" />
+                </svg>
+            </button>
+        </div>
+
+        <div class="dialog-body">
+            <div class="field-group">
+                <h3>Общие</h3>
+                <div class="field">
+                    <label for="itemsPerPageSelect" class="label">Элементов на странице</label>
+                    <select class="select" id="itemsPerPageSelect">
+                        <option value="10">10</option>
+                        <option value="25" selected>25</option>
+                        <option value="50">50</option>
+                        <option value="100">100</option>
+                    </select>
+                </div>
+                <div class="field">
+                    <label for="themeSelect" class="label">Тема оформления</label>
+                    <select class="select" id="themeSelect">
+                        <option value="system" selected>Системная</option>
+                        <option value="light">Светлая</option>
+                        <option value="dark">Тёмная</option>
+                    </select>
+                </div>
+            </div>
+            <div class="field-group"><h3>Столбцы таблицы</h3><div class="check-grid" id="columnSettings"></div></div>
+            <p class="helper-text" id="lastUpdateInfo"></p>
+        </div>
+
+        <div class="dialog-foot">
+            <button type="button" class="button shy spacer" onclick="resetSettings()">По умолчанию</button>
+            <button type="button" class="button secondary" data-close-dialog>Отмена</button>
+            <button type="button" class="button" onclick="applyColumnSettings()">Применить</button>
+        </div>
+    </dialog>
+
+<dialog class="dialog modal dialog-narrow" id="resetConfirmModal" aria-labelledby="resetConfirmModalLabel">
+        <div class="dialog-head">
+            <h2 id="resetConfirmModalLabel">Сбросить настройки?</h2>
+        </div>
+        <div class="dialog-body">
+            <p style="margin-top:0">Все настройки вернутся к значениям по умолчанию. Отменить это действие нельзя.</p>
+        </div>
+        <div class="dialog-foot">
+            <button type="button" class="button secondary" data-close-dialog>Отмена</button>
+            <button type="button" class="button danger" onclick="confirmResetSettings()">Сбросить</button>
+        </div>
+    </dialog>
+
+<dialog class="dialog modal dialog-wide" id="advancedSearchModal" aria-labelledby="advancedSearchModalLabel">
+        <div class="dialog-head">
+            <h2 id="advancedSearchModalLabel">Расширенный поиск</h2>
+            <button class="icon-button" type="button" data-close-dialog aria-label="Закрыть">
+                <svg class="icon" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+                    <path
+                        d="M4.646 4.646a.5.5 0 0 1 .708 0L8 7.293l2.646-2.647a.5.5 0 0 1 .708.708L8.707 8l2.647 2.646a.5.5 0 0 1-.708.708L8 8.707l-2.646 2.647a.5.5 0 0 1-.708-.708L7.293 8 4.646 5.354a.5.5 0 0 1 0-.708z" />
+                </svg>
+            </button>
+        </div>
+
+        <div class="dialog-body">
+            <div class="field-group">
+                <div class="field">
+                    <label class="label" for="advancedSearchQuery">Название или ID</label>
+                    <input class="input" id="advancedSearchQuery" type="search">
+                </div>
+                <label class="label"><input class="checkbox" type="checkbox" id="exactMatchSearch"> Точное совпадение названия</label>
+            </div>
+            <div class="field-group">
+                <h3>Приватки</h3>
+                <div class="check-grid" id="serverFilters"></div>
+                <div class="server-match-option">
+                    <label class="label"><input class="checkbox" type="checkbox" id="exactServerMatch" aria-describedby="serverMatchHelp"> Точное совпадение</label>
+                    <p class="helper-text" id="serverMatchHelp">Вещь должна быть во всех выбранных приватках. Если выключено — в любой из них.</p>
+                </div>
+            </div>
+            <div class="field-group"><h3>Типы вещей</h3><div class="check-grid" id="layerFilters"></div></div>
+            <div class="field-group"><div class="field"><label class="label" for="previewFilter">Превью</label><select class="select" id="previewFilter"><option value="">Все вещи</option><option value="yes">С превью</option><option value="no">Без превью</option></select></div></div>
+        </div>
+
+        <div class="dialog-foot">
+            <button type="button" class="button shy spacer" onclick="clearAdvancedSearch()">Очистить</button>
+            <button type="button" class="button secondary" data-close-dialog>Отмена</button>
+            <button type="button" class="button" onclick="performAdvancedSearch()">Найти</button>
+        </div>
+    </dialog>
+</body>
+
+</html>
